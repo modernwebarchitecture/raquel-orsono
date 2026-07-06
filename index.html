@@ -585,7 +585,7 @@
       }
       .services-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 22px;
         margin-bottom: 40px;
       }
@@ -603,10 +603,6 @@
         transform: translateY(-4px);
         box-shadow: var(--shadow-md);
       }
-      .svc-card.wide {
-        grid-column: span 2;
-        background: linear-gradient(135deg, var(--tan-pale), var(--cream));
-      }
       .svc-icon {
         width: 50px;
         height: 50px;
@@ -617,9 +613,6 @@
         justify-content: center;
         font-size: 22px;
         margin-bottom: 18px;
-      }
-      .svc-card.wide .svc-icon {
-        background: var(--white);
       }
       .svc-modalities {
         font-size: 11px;
@@ -642,6 +635,54 @@
         flex-wrap: wrap;
         gap: 7px;
         margin-top: 14px;
+      }
+      .svc-more-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        padding: 0;
+        margin-top: 12px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--tan);
+        cursor: pointer;
+      }
+      .svc-more-toggle:hover {
+        color: var(--text-dark);
+      }
+      .svc-more-toggle .svc-more-icon {
+        display: inline-block;
+        font-weight: 700;
+        transition: transform var(--ease);
+        line-height: 1;
+      }
+      .svc-card.open .svc-more-toggle .svc-more-icon {
+        transform: rotate(45deg);
+      }
+      .svc-more {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .svc-card.open .svc-more {
+        max-height: 900px;
+      }
+      .svc-more p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-top: 14px;
+      }
+      .svc-more ol {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--text-mid);
+        margin: 14px 0 0 20px;
+      }
+      .svc-more ol li {
+        margin-bottom: 6px;
       }
       .tag {
         background: var(--sage-pale);
@@ -1106,7 +1147,7 @@
         line-height: 1.75;
       }
       .faq-item.open .faq-a {
-        max-height: 320px;
+        max-height: 600px;
       }
 
       /* =============================================
@@ -1426,9 +1467,9 @@
               <h4>Treatment Specialties</h4>
               <ul class="spec-list">
                 <li>Insomnia &amp; Circadian Rhythm Disorders</li>
-                <li>Anxiety &amp; Adjustment Disorders</li>
+                <li>Anxiety</li>
                 <li>Depression</li>
-                <li>Big Life Transitions</li>
+                <li>Big Life Transitions &amp; Adjustment Disorders</li>
                 <li>Dating, Family-Planning &amp; Fertility</li>
                 <li>Career Decisions</li>
               </ul>
@@ -1470,34 +1511,141 @@
         <div class="rule"></div>
 
         <div class="services-grid">
-          <!-- Card 1: Individual Therapy (wide) -->
-          <div class="svc-card wide">
+          <!-- Card 1: Anxiety & Depression -->
+          <div class="svc-card">
             <div class="svc-icon">🧠</div>
-            <div class="svc-header-row">
-              <div>
-                <h3>Individual Therapy</h3>
-                <p class="svc-modalities">CBT &middot; ACT &middot; CBT-I</p>
-              </div>
-              <span class="client-badge">Adults 18+</span>
-            </div>
+            <h3>Anxiety &amp; Depression</h3>
+            <p class="svc-modalities">CBT &middot; ACT &middot; Mindfulness-Based</p>
             <p>
-              Personalized, evidence-based psychotherapy grounded in Cognitive
-              Behavioral Therapy (CBT), Acceptance and Commitment Therapy (ACT),
-              and Cognitive Behavioral Therapy for Insomnia (CBT-I). Sessions
-              are tailored to your specific goals and delivered via secure
-              telehealth throughout California.
+              Whether you believe you meet criteria for a specific diagnosis or
+              not, psychotherapy can be a great way to better understand your
+              experience, receive support, and find opportunities for growth. I
+              use a collaborative, evidence-based approach to treatment.
+              Drawing from Cognitive-Behavioral Therapy (CBT), Acceptance and
+              Commitment Therapy (ACT), and mindfulness-based techniques, we
+              will help you develop a set of skills to better manage your
+              symptoms and live a meaningful life in line with your personal
+              values.
             </p>
+            <div class="svc-more">
+              <p>
+                Over the course of treatment, we will work together to
+                identify and manage unhelpful thinking patterns, communicate
+                your needs effectively, develop skills to act in line with
+                your values instead of your fears, and learn new approaches to
+                cope with overwhelming feelings.
+              </p>
+            </div>
+            <button class="svc-more-toggle" onclick="toggleSvc(this)">
+              <span class="label">Read more</span>
+              <span class="svc-more-icon">+</span>
+            </button>
             <div class="tag-row">
               <span class="tag">Anxiety</span>
-              <span class="tag">Adjustment Disorders</span>
               <span class="tag">Depression</span>
-              <span class="tag">Insomnia</span>
-              <span class="tag">Circadian Rhythm Disorders</span>
-              <span class="tag">Life Transitions</span>
             </div>
           </div>
 
-          <!-- Card 2: CBT-I -->
+          <!-- Card 2: Adjustment & Big Life Transitions -->
+          <div class="svc-card">
+            <div class="svc-icon">🌱</div>
+            <h3>Adjustment &amp; Big Life Transitions</h3>
+            <p class="svc-modalities">CBT &middot; ACT</p>
+            <p>
+              Over the past 13 years, I have worked successfully with many
+              adults coping with significant life changes including transition
+              to college or graduate school, dating, marriage, separation or
+              divorce, fertility/family planning, and childbirth. All
+              treatment is goal-oriented and skills-based, utilizing
+              interventions rooted in Cognitive-Behavioral Therapy (CBT) and
+              Acceptance and Commitment Therapy (ACT).
+            </p>
+            <div class="svc-more">
+              <p>
+                During our time together, we will identify your unique goals,
+                work together on a treatment plan, and consistently
+                re-evaluate your progress. My goal is to help you learn skills
+                to effectively manage whatever life may throw at you, not to
+                have you in therapy indefinitely!
+              </p>
+            </div>
+            <button class="svc-more-toggle" onclick="toggleSvc(this)">
+              <span class="label">Read more</span>
+              <span class="svc-more-icon">+</span>
+            </button>
+            <div class="tag-row">
+              <span class="tag">Adjustment Disorders</span>
+              <span class="tag">Life Transitions</span>
+              <span class="tag">Dating, Family-Planning &amp; Fertility</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Sleep & Athletes -->
+          <div class="svc-card">
+            <div class="svc-icon">🏃</div>
+            <div class="svc-header-row">
+              <div>
+                <h3>Sleep &amp; Athletes</h3>
+                <p class="svc-modalities">Behavioral Sleep Medicine</p>
+              </div>
+              <span class="client-badge">Stanford Sports Medicine</span>
+            </div>
+            <p>
+              As a member of both the Sports Medicine team and the Sleep
+              Health and Insomnia Program in the Department of Psychiatry at
+              Stanford, I regularly work with college athletes struggling to
+              get the sleep they need for optimal sports performance.
+              Attaining sufficient good-quality sleep each night contributes
+              to optimal physical condition, improved mental health, and
+              increased athletic performance. Unfortunately, many elite
+              athletes struggle to get the high-quality sleep they need due to
+              the unique set of constraints they often face:
+            </p>
+            <div class="svc-more">
+              <ol>
+                <li>Training schedules can be variable and time intensive.</li>
+                <li>
+                  Practice times may eat into an athlete&rsquo;s natural or
+                  preferred sleep schedule.
+                </li>
+                <li>
+                  Lengthy travel to competitions may impact sleep time and
+                  sleep quality.
+                </li>
+                <li>
+                  Jet lag results in the athlete needing to perform optimally
+                  during a time when the body would prefer to be asleep or is
+                  preparing for sleep.
+                </li>
+                <li>
+                  Pre-competition anxiety can increase alertness and make
+                  sleep more difficult to achieve or maintain.
+                </li>
+                <li>
+                  A culture of &ldquo;sleep when you&rsquo;re dead&rdquo;
+                  pervades some teams or sports.
+                </li>
+              </ol>
+              <p>
+                Together, we can create a comprehensive plan to help you
+                identify and address the barriers to optimal sleep you
+                currently face. Treatment plans will be uniquely tailored to
+                you and will adapt as dynamically as your schedule does. All
+                treatment is evidence-based and well-supported by research.
+              </p>
+            </div>
+            <button class="svc-more-toggle" onclick="toggleSvc(this)">
+              <span class="label">Read more</span>
+              <span class="svc-more-icon">+</span>
+            </button>
+            <div class="tag-row">
+              <span class="tag">College Athletes</span>
+              <span class="tag">Sports Performance</span>
+              <span class="tag">Travel &amp; Jet Lag</span>
+            </div>
+          </div>
+
+          <!-- Card 4: CBT-I -->
           <div class="svc-card">
             <div class="svc-icon">🌙</div>
             <h3>CBT for Insomnia</h3>
@@ -1505,15 +1653,45 @@
               CBT-I &middot; Behavioral Sleep Medicine
             </p>
             <p>
-              Gold-standard, non-medication treatment for chronic insomnia.
-              CBT-I addresses the thoughts and behaviors that perpetuate poor
-              sleep — effective for insomnia, sleep anxiety, and circadian
-              disruptions.
+              Although many people experience an occasional night of poor
+              sleep, frequent sleep difficulty can significantly impact your
+              quality of life. Maybe you can sleep well, but during a period
+              of time that is not convenient for your lifestyle or daytime
+              responsibilities. Nighttime challenges are accompanied by
+              daytime symptoms including difficulty concentrating or making
+              decisions, sleepiness, fatigue, and irritability.
             </p>
+            <div class="svc-more">
+              <p>
+                Cognitive Behavioral Therapy for Insomnia (CBT-I) is the
+                gold-standard, first-line treatment for insomnia recommended
+                by the American Academy of Sleep Medicine and the American
+                College of Physicians. CBT-I goes beyond simple sleep
+                hygiene. It is a multi-modal therapy backed by decades of
+                research that is safe and effective. Accommodations can
+                easily be made for those with co-occurring medical conditions
+                or during pregnancy and postpartum.
+              </p>
+              <p>
+                We will work together to tailor treatment to your specific
+                needs. You will learn how sleep is regulated, how to
+                recognize factors that may inadvertently lead to sleep
+                challenges, and how to optimize your sleep schedule. Many
+                people begin to see improvement in a few weeks. As your sleep
+                quality and quantity improve, you will learn skills to
+                prevent setbacks or relapse of insomnia. If needed, I can also
+                work with your prescribing physician to help you taper off
+                sleep medications. We can also engage in chronotherapy to
+                shift your circadian rhythm if your sleep issues are due to a
+                circadian rhythm disorder.
+              </p>
+            </div>
+            <button class="svc-more-toggle" onclick="toggleSvc(this)">
+              <span class="label">Read more</span>
+              <span class="svc-more-icon">+</span>
+            </button>
             <div class="tag-row">
-              <span class="tag">Chronic Insomnia</span>
-              <span class="tag">Sleep Anxiety</span>
-              <span class="tag">Sleep Hygiene</span>
+              <span class="tag">Chronic Insomnia, Sleep Anxiety, &amp; Circadian Rhythm Disorders</span>
             </div>
           </div>
         </div>
@@ -1524,12 +1702,14 @@
           <div>
             <h4>Insurance &amp; Fees</h4>
             <p>
-              I can directly bill <strong>Aetna</strong> for Stanford medical
-              residents referred through the <strong>WellMD program</strong>.
-              Otherwise, I am an out-of-network provider. I set rates in
-              accordance with other colleagues of similar training. Upon
-              request, I can provide a superbill for potential out-of-network
-              reimbursement through your insurer.
+              I am not credentialed on any insurance panels in my private
+              practice, which means I am an out-of-network provider and
+              cannot bill your insurance directly. (The only exception is if
+              you are a <strong>Stanford medical resident</strong> referred
+              through the <strong>WellMD program</strong>.) However, I
+              provide a monthly superbill for potential out-of-network
+              reimbursement &mdash; the relevant CPT code is
+              <strong>90834</strong>.
             </p>
           </div>
         </div>
@@ -1629,6 +1809,11 @@
             <p style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light);margin:20px 0 6px;">Publications</p>
 
             <div class="pub-entry">
+              <span class="yr">2026</span>&nbsp;
+              Krause, A.J, <span class="auth">Osorno, R.,</span> Solomon, N., Ahmadi, M., Lam, P., Magana, O., Blozyte, E., Harris, L., Izabel, S., Bernert, R.A., Williams, L.M., Gross, J., Ma, J., Lazzeroni, L.C., Yesavage, J.A., Manber, R., Saletin, J.M., &amp; Goldstein-Piekarski, A.N. (2026). Examining fronto-limbic brain and sleep mechanisms of antidepressant effects in cognitive-behavioral therapy for insomnia. <em>Neuropsychopharmacology,</em> 1&ndash;12.
+            </div>
+
+            <div class="pub-entry">
               <span class="yr">2025</span>&nbsp;
               <span class="auth">Osorno, R.,</span> Ahmadi, M., Solomon, N., O&rsquo;Hora, K., Lopez, M., Morehouse, A., Kim, J., Manber, R., &amp; Goldstein-Piekarski, A. (2025). An Early Sleep Intervention Mitigated Poor Sleep and Improved Well-being in the COVID-19 Pandemic. <em>Journal of Psychiatric Research.</em>
             </div>
@@ -1649,6 +1834,16 @@
             </div>
 
             <p style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light);margin:28px 0 6px;">National Presentations</p>
+
+            <div class="pub-entry">
+              <span class="yr">2026</span>&nbsp;
+              <span class="auth">Osorno, R.,</span> Gumport, N., Simpson, N., &amp; Manber, R. (2026, June). Frequency of Hypnotic Medication Use At Baseline Differentially Impacts Mean ISI Reduction Following dCBT-I. Presented at the SLEEP Conference, Baltimore, MD.
+            </div>
+
+            <div class="pub-entry">
+              <span class="yr">2025</span>&nbsp;
+              Moderator. (2025, November). How to Do CBT-I with Neurodegenerative Patients. Society of Behavioral Sleep Medicine (SBSM) Clinical Practice Webinar Series.
+            </div>
 
             <div class="pub-entry">
               <span class="yr">2025</span>&nbsp;
@@ -1827,11 +2022,14 @@
             </button>
             <div class="faq-a">
               <div class="faq-a-inner">
-                [Placeholder &mdash; Dr. Osorno will provide her answer here.]
                 Our first session is an opportunity to get to know each other
                 and discuss what brings you to therapy. We&rsquo;ll review your
                 background, current concerns, and goals so that I can develop a
-                personalized treatment plan tailored to your needs.
+                personalized treatment plan tailored to your needs. I will
+                also answer questions you may have about the therapy process.
+                Prior to our first meeting, you will be provided with
+                information about consent for treatment, office policies and
+                procedures, payment, and privacy practices.
               </div>
             </div>
           </div>
@@ -1843,7 +2041,34 @@
             </button>
             <div class="faq-a">
               <div class="faq-a-inner">
-                I can directly bill Aetna for Stanford medical residents referred through the WellMD program. Otherwise, I am an out-of-network provider. I set rates in accordance with other colleagues of similar training, and upon request I can provide a superbill for potential out-of-network reimbursement through your insurer.
+                I am not credentialed on any insurance panels in my private
+                practice. This means that I am an out-of-network provider and
+                cannot bill your insurance directly. (The only exception is
+                if you are a Stanford medical resident referred through the
+                WellMD program.) However, I provide a monthly superbill for
+                potential out-of-network reimbursement through your insurer.
+                Please contact your insurance company directly to better
+                understand what out-of-network benefits may be covered. The
+                relevant CPT code is 90834.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do you set your rates and what is included in the session fee?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                I set rates in accordance with colleagues of similar advanced
+                clinical training and specialized experience. The session fee
+                covers your appointment, as well as the time spent outside of
+                sessions coordinating care with prescribing physicians or
+                other members of your care team (e.g., a couples&rsquo;
+                counselor), continuing education and training, consultation
+                with mentors and colleagues, treatment planning, and
+                documentation.
               </div>
             </div>
           </div>
@@ -1855,7 +2080,17 @@
             </button>
             <div class="faq-a">
               <div class="faq-a-inner">
-                Yes &mdash; all sessions are conducted via secure telehealth. I am licensed in California and can see clients located anywhere in the state.
+                Yes, all sessions are conducted via secure telehealth. I am
+                licensed in California and can see clients located anywhere in
+                the state. The COVID-19 pandemic forced a reevaluation of
+                office practices and procedures. I have found that clients are
+                less likely to cancel or miss appointments when they
+                don&rsquo;t have to sit in traffic before and after session or
+                find parking. The flexibility allows for sessions to be
+                scheduled more easily between work meetings, during lunch
+                breaks, or around childcare. I have seen as much or more
+                benefit in clients who receive care through telemedicine as
+                those who received care in person.
               </div>
             </div>
           </div>
@@ -1867,10 +2102,23 @@
             </button>
             <div class="faq-a">
               <div class="faq-a-inner">
-                [Placeholder &mdash; Dr. Osorno will provide her answer here.] I
-                ask that you provide at least 24 hours&rsquo; notice if you need
-                to cancel or reschedule a session. Late cancellations and
-                no-shows may be subject to the full session fee.
+                I ask that you provide at least 24 hours&rsquo; notice if you
+                need to cancel or reschedule a session. Late cancellations and
+                no-shows are subject to the full session fee.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do you offer emergency services?
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                No, I do not provide emergency services. If you are having a
+                medical or psychiatric emergency, please go to your nearest
+                emergency room.
               </div>
             </div>
           </div>
@@ -1927,6 +2175,15 @@
           el.classList.remove("open");
         });
         if (!isOpen) item.classList.add("open");
+      }
+
+      // --- Service card read-more toggle ---
+      function toggleSvc(btn) {
+        var card = btn.closest(".svc-card");
+        var open = card.classList.toggle("open");
+        btn.querySelector(".label").textContent = open
+          ? "Show less"
+          : "Read more";
       }
 
       // --- Publications toggle ---
