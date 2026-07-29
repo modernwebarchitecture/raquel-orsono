@@ -1073,6 +1073,33 @@
         background: var(--tan-hover);
         transform: translateY(-1px);
       }
+      .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: default;
+        transform: none;
+      }
+      .hp-field {
+        position: absolute;
+        left: -9999px;
+        opacity: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      .form-status {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 12px;
+        display: none;
+      }
+      .form-status.show {
+        display: block;
+      }
+      .form-status.ok {
+        color: #2e6b4f;
+      }
+      .form-status.err {
+        color: #a33a3a;
+      }
       .form-disc {
         font-size: 12px;
         color: var(--text-light);
@@ -1945,20 +1972,51 @@
               Fill out the form below and I&rsquo;ll be in touch within 2
               business days.
             </p>
-            <form onsubmit="return false;">
+            <form
+              id="contactForm"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p class="hp-field">
+                <label
+                  >Leave this field empty
+                  <input name="bot-field" tabindex="-1" autocomplete="off"
+                /></label>
+              </p>
               <div class="form-row">
                 <div class="form-group">
                   <label for="firstName">First Name</label>
-                  <input type="text" id="firstName" placeholder="Jane" />
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="Jane"
+                    required
+                  />
                 </div>
                 <div class="form-group">
                   <label for="lastName">Last Name</label>
-                  <input type="text" id="lastName" placeholder="Smith" />
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Smith"
+                    required
+                  />
                 </div>
               </div>
               <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" placeholder="jane@example.com" />
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="jane@example.com"
+                  required
+                />
               </div>
               <div class="form-group">
                 <label for="phone"
@@ -1967,11 +2025,16 @@
                     >(Optional)</span
                   ></label
                 >
-                <input type="tel" id="phone" placeholder="(415) 555-0100" />
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="(415) 555-0100"
+                />
               </div>
               <div class="form-group">
                 <label for="reason">Reason for Reaching Out</label>
-                <select id="reason">
+                <select id="reason" name="reason" required>
                   <option value="" disabled selected>
                     Select a topic&hellip;
                   </option>
@@ -1986,10 +2049,13 @@
                 <label for="message">Message</label>
                 <textarea
                   id="message"
+                  name="message"
+                  required
                   placeholder="Tell me a bit about what brings you here and what you&rsquo;re hoping to work on&hellip;"
                 ></textarea>
               </div>
               <button type="submit" class="btn-submit">Send Message</button>
+              <p class="form-status" id="formStatus" role="status"></p>
               <p class="form-disc">
                 This form is not monitored for emergencies. If you are in
                 crisis, please call <strong>988</strong> (Suicide &amp; Crisis
@@ -2193,6 +2259,38 @@
         btn.classList.toggle("open", open);
         icon.textContent = open ? "×" : "+";
       }
+
+      // --- Contact form submit (posts to Netlify Forms) ---
+      var contactForm = document.getElementById("contactForm");
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var status = document.getElementById("formStatus");
+        var btn = contactForm.querySelector(".btn-submit");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        status.className = "form-status";
+
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(contactForm)).toString(),
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            contactForm.reset();
+            btn.textContent = "Message Sent";
+            status.className = "form-status show ok";
+            status.textContent =
+              "Thank you — your message has been sent. I’ll be in touch within 2 business days.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = "Send Message";
+            status.className = "form-status show err";
+            status.innerHTML =
+              'Sorry, something went wrong sending your message. Please email me directly at <a href="mailto:Raquel@raquelosorno.com">Raquel@raquelosorno.com</a>.';
+          });
+      });
 
       // --- Active nav highlight on scroll ---
       var sections = document.querySelectorAll("section[id]");
