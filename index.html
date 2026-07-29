@@ -1085,6 +1085,12 @@
         height: 0;
         overflow: hidden;
       }
+      .form-hint {
+        font-size: 12px;
+        color: var(--text-light);
+        margin-top: 7px;
+        line-height: 1.5;
+      }
       .form-status {
         font-size: 14px;
         line-height: 1.5;
@@ -2051,8 +2057,14 @@
                   id="message"
                   name="message"
                   required
-                  placeholder="Tell me a bit about what brings you here and what you&rsquo;re hoping to work on&hellip;"
+                  placeholder="A brief note about what you&rsquo;re looking for and your general availability is all I need to get started&hellip;"
                 ></textarea>
+                <p class="form-hint">
+                  Please keep this brief &mdash; there&rsquo;s no need to share
+                  medical or mental health details here. This form isn&rsquo;t a
+                  secure channel, and we&rsquo;ll have plenty of room to talk
+                  through the specifics in a confidential setting.
+                </p>
               </div>
               <button type="submit" class="btn-submit">Send Message</button>
               <p class="form-status" id="formStatus" role="status"></p>
